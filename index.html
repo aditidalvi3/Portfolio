@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi Dalvi — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Libre+Baskerville:ital@1&family=DM+Mono:wght@300;400&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Aditi Dalvi</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+
+  <!-- Floating petals -->
+  <div class="petal" style="left:8%;animation-duration:18s;animation-delay:0s;top:0">✿</div>
+  <div class="petal" style="left:22%;animation-duration:22s;animation-delay:4s;top:0">◇</div>
+  <div class="petal" style="left:60%;animation-duration:16s;animation-delay:8s;top:0">✦</div>
+  <div class="petal" style="left:82%;animation-duration:24s;animation-delay:2s;top:0">✿</div>
+  <div class="petal" style="left:44%;animation-duration:20s;animation-delay:12s;top:0">◦</div>
+
+  <div class="hero-eyebrow fade-up">Software Engineer · Distributed Systems · Spring Boot</div>
+  <h1 class="hero-name fade-up" style="transition-delay:0.1s">
+    Aditi<br><em>Dalvi.</em>
+  </h1>
+  <p class="hero-sub fade-up" style="transition-delay:0.2s">
+    Backend engineer building resilient, fault-tolerant distributed systems. Specialised in Java, microservices architecture, and scalable API design.
+  </p>
+  <a href="#projects" class="hero-cta fade-up" style="transition-delay:0.3s">View my work</a>
+
+  <!-- Decorative illustration -->
+  <div class="hero-deco fade-up" style="transition-delay:0.4s">
+    <svg viewBox="0 0 460 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+      <!-- outer rings -->
+      <circle cx="230" cy="250" r="200" fill="none" stroke="#E8C8C0" stroke-width="0.75" stroke-dasharray="4 8"/>
+      <circle cx="230" cy="250" r="155" fill="none" stroke="#D4C8E0" stroke-width="0.5" stroke-dasharray="2 6"/>
+      <circle cx="230" cy="250" r="106" fill="#F2DCD4" fill-opacity="0.4"/>
+      <!-- floral center -->
+      <g transform="translate(230,250)">
+        <!-- petals -->
+        <ellipse cx="0" cy="-52" rx="16" ry="28" fill="#E8C8C0" opacity="0.7"/>
+        <ellipse cx="0" cy="-52" rx="16" ry="28" fill="#E8C8C0" opacity="0.7" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-52" rx="16" ry="28" fill="#E8C8C0" opacity="0.7" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-52" rx="16" ry="28" fill="#E8C8C0" opacity="0.7" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-52" rx="16" ry="28" fill="#D4C8E0" opacity="0.6" transform="rotate(22.5)"/>
+        <ellipse cx="0" cy="-52" rx="16" ry="28" fill="#D4C8E0" opacity="0.6" transform="rotate(67.5)"/>
+        <ellipse cx="0" cy="-52" rx="16" ry="28" fill="#D4C8E0" opacity="0.6" transform="rotate(112.5)"/>
+        <ellipse cx="0" cy="-52" rx="16" ry="28" fill="#D4C8E0" opacity="0.6" transform="rotate(157.5)"/>
+        <circle cx="0" cy="0" r="22" fill="#F7F0E6"/>
+        <circle cx="0" cy="0" r="14" fill="#E8C8C0" opacity="0.8"/>
+        <circle cx="0" cy="0" r="7" fill="#9B85A8" opacity="0.6"/>
+      </g>
+      <!-- code annotation -->
+      <text x="340" y="140" font-family="'DM Mono',monospace" font-size="9" fill="#9B85A8" opacity="0.6">@SpringBootApp</text>
+      <text x="340" y="154" font-family="'DM Mono',monospace" font-size="9" fill="#9B85A8" opacity="0.6">public class Aditi {</text>
+      <text x="340" y="168" font-family="'DM Mono',monospace" font-size="9" fill="#D4909A" opacity="0.6">  // builds things</text>
+      <text x="340" y="182" font-family="'DM Mono',monospace" font-size="9" fill="#9B85A8" opacity="0.6">}</text>
+      <!-- hand annotation -->
+      <path d="M 60 360 Q 80 330 110 345" stroke="#9B85A8" stroke-width="1" fill="none" opacity="0.5"/>
+      <text x="20" y="375" font-family="'Caveat',cursive" font-size="13" fill="#9B85A8" opacity="0.65">thane, mumbai ♡</text>
+      <!-- small decorative dots -->
+      <circle cx="60" cy="150" r="3" fill="#E8C8C0" opacity="0.6"/>
+      <circle cx="390" cy="350" r="4" fill="#D4C8E0" opacity="0.5"/>
+      <circle cx="120" cy="390" r="2" fill="#9B85A8" opacity="0.4"/>
+      <circle cx="370" cy="120" r="2.5" fill="#E8C8C0" opacity="0.5"/>
+      <!-- asterisk decorations -->
+      <text x="50" y="200" font-size="18" fill="#D4909A" opacity="0.3" font-family="serif">✦</text>
+      <text x="390" y="300" font-size="14" fill="#9B85A8" opacity="0.35" font-family="serif">✦</text>
+    </svg>
+  </div>
+
+  <div class="hero-scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label fade-up">01 — About</div>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p><strong>I'm a Computer Science Engineer</strong> from Thane, Mumbai — specialised in backend systems, distributed architecture, and the Spring ecosystem.</p>
+      <p>My work sits at the intersection of resilient engineering and elegant system design. I architect microservices that hold up under load, APIs that communicate gracefully, and pipelines that don't collapse under pressure.</p>
+      <p>Beyond the backend, I have a genuine affinity for the full product lifecycle — from database schema decisions to how an AI prompt shapes user experience.</p>
+      <p>When I'm not building distributed systems, you'll find me working through LeetCode problems or thinking about scalability trade-offs.</p>
+    </div>
+    <div class="about-right fade-up" style="transition-delay:0.15s">
+      <div class="edu-card" data-label="Education">
+        <div class="edu-degree">B.Tech — Computer Science & Engineering</div>
+        <div class="edu-school">G H Raisoni University, Amravati</div>
+        <div class="edu-meta">CGPA 7.71 · 2022 – Present</div>
+      </div>
+      <div class="edu-card" data-label="Certifications" style="border-color:var(--lavender)">
+        <div class="cert-list">
+          <div class="cert-item">The Complete Web Development Bootcamp — Udemy (Jan 2025)</div>
+          <div class="cert-item">Postman API Fundamentals Student Expert — Postman (Jan 2025)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label fade-up">02 — Projects</div>
+  <h2 class="section-title fade-up">Selected<br><em>work.</em></h2>
+  <p class="projects-intro fade-up">Production-grade systems built for scale, resilience, and real-world throughput.</p>
+
+  <div class="project-list fade-up" style="transition-delay:0.1s">
+
+    <div class="project-item">
+      <div class="project-num">001</div>
+      <div class="project-body">
+        <div class="project-name">eCommerce Platform — Distributed Backend</div>
+        <p class="project-desc">Microservices-based eCommerce backend managing the full order lifecycle: catalog, cart, checkout, and tracking. Engineered for horizontal scalability with fault-tolerant RESTful APIs, global exception handling, and graceful degradation. RBAC with Spring Security and JWT. Containerised with Docker.</p>
+        <div class="project-tags">
+          <span class="ptag">Java</span>
+          <span class="ptag">Spring Boot</span>
+          <span class="ptag">PostgreSQL</span>
+          <span class="ptag">Hibernate/JPA</span>
+          <span class="ptag">Docker</span>
+          <span class="ptag">JWT</span>
+          <span class="ptag">Microservices</span>
+        </div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-num">002</div>
+      <div class="project-body">
+        <div class="project-name">AI Resume Builder — Data Pipeline & API Service</div>
+        <p class="project-desc">End-to-end data processing pipeline orchestrating LLM API calls and delivering structured AI-generated content. Custom prompt engineering reduced resume creation time by 70%+. Rate-limiting and retry logic for fault-tolerant external service calls. ImageKit CDN integration for distributed content delivery.</p>
+        <div class="project-tags">
+          <span class="ptag">Spring Boot</span>
+          <span class="ptag">React.js</span>
+          <span class="ptag">Spring AI</span>
+          <span class="ptag">LLM Integration</span>
+          <span class="ptag">Prompt Eng.</span>
+          <span class="ptag">ImageKit CDN</span>
+        </div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-num">003</div>
+      <div class="project-body">
+        <div class="project-name">Smart Email Assistant — Event-Driven Microservice</div>
+        <p class="project-desc">Real-time, event-driven microservice backend processing incoming email context events and returning AI-generated responses via RESTful APIs — architecturally analogous to Kafka consumer patterns. Stateless, independently deployable design enabling horizontal scaling. Reduced manual email drafting effort by 60%+.</p>
+        <div class="project-tags">
+          <span class="ptag">Spring Boot</span>
+          <span class="ptag">Spring AI</span>
+          <span class="ptag">JavaScript</span>
+          <span class="ptag">Chrome Extension</span>
+          <span class="ptag">Event-Driven</span>
+        </div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label fade-up">03 — Stack</div>
+  <h2 class="section-title fade-up">Languages &amp;<br><em>technologies.</em></h2>
+
+  <div class="skills-grid fade-up" style="transition-delay:0.1s">
+    <div class="skill-cat">
+      <div class="skill-cat-name">Languages</div>
+      <div class="skill-items">
+        <span class="skill-chip skill-highlight">Java</span>
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">JavaScript</span>
+        <span class="skill-chip">C++</span>
+        <span class="skill-chip">C</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-name">Backend</div>
+      <div class="skill-items">
+        <span class="skill-chip skill-highlight">Spring Boot</span>
+        <span class="skill-chip">Spring Security</span>
+        <span class="skill-chip">Spring AI</span>
+        <span class="skill-chip">Hibernate/JPA</span>
+        <span class="skill-chip">Node.js</span>
+        <span class="skill-chip">Express.js</span>
+        <span class="skill-chip">Flask</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-name">Distributed Systems</div>
+      <div class="skill-items">
+        <span class="skill-chip skill-highlight">Microservices</span>
+        <span class="skill-chip">Event-Driven Design</span>
+        <span class="skill-chip">Fault Tolerance</span>
+        <span class="skill-chip">Stateless Services</span>
+        <span class="skill-chip">Data Partitioning</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-name">Datastores</div>
+      <div class="skill-items">
+        <span class="skill-chip skill-highlight">PostgreSQL</span>
+        <span class="skill-chip">MySQL</span>
+        <span class="skill-chip">Query Optimisation</span>
+        <span class="skill-chip">Schema Design</span>
+        <span class="skill-chip">Indexing</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-name">CS Fundamentals</div>
+      <div class="skill-items">
+        <span class="skill-chip">DSA</span>
+        <span class="skill-chip">OOP</span>
+        <span class="skill-chip skill-highlight">System Design</span>
+        <span class="skill-chip">DBMS</span>
+        <span class="skill-chip">OS</span>
+        <span class="skill-chip">Computer Networks</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-name">Practices</div>
+      <div class="skill-items">
+        <span class="skill-chip">Agile/SDLC</span>
+        <span class="skill-chip">Unit & Integration Testing</span>
+        <span class="skill-chip">Observability</span>
+        <span class="skill-chip">Docker</span>
+        <span class="skill-chip">Performance Tuning</span>
+        <span class="skill-chip">Security-First Dev</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label fade-up">04 — Achievements</div>
+  <div class="ach-grid">
+    <div class="fade-up">
+      <div class="ach-number">200<sup>+</sup></div>
+      <div class="ach-label">LeetCode problems solved</div>
+      <div class="ach-chips">
+        <span class="ach-chip">Arrays</span>
+        <span class="ach-chip">Strings</span>
+        <span class="ach-chip">HashMaps</span>
+        <span class="ach-chip">Linked Lists</span>
+        <span class="ach-chip">Binary Search</span>
+        <span class="ach-chip">Recursion</span>
+      </div>
+    </div>
+    <div class="ach-text fade-up" style="transition-delay:0.15s">
+      <p>Consistently solving problems at the Easy and Medium level, with a particular focus on <strong>scalability trade-offs</strong> and <strong>algorithm efficiency</strong> — skills that translate directly into distributed system optimisation.</p>
+      <p style="margin-top:16px">Strong analytical foundations across data structures, with ongoing practice in problem-solving speed and complexity analysis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="contact-greeting fade-up">Let's build<br>something <em>together.</em></h2>
+  <div class="contact-links fade-up" style="transition-delay:0.1s">
+    <a href="mailto:aditidalvi13123@gmail.com" class="clink">
+      <span class="clink-label">Email</span>
+      <span class="clink-value">aditidalvi13123@gmail.com</span>
+      <span class="clink-arrow">↗</span>
+    </a>
+    <a href="https://linkedin.com/in/" target="_blank" class="clink">
+      <span class="clink-label">LinkedIn</span>
+      <span class="clink-value">linkedin.com/in/aditidalvi</span>
+      <span class="clink-arrow">↗</span>
+    </a>
+    <a href="https://github.com/" target="_blank" class="clink">
+      <span class="clink-label">GitHub</span>
+      <span class="clink-value">github.com/aditidalvi</span>
+      <span class="clink-arrow">↗</span>
+    </a>
+    <a href="tel:+919967502303" class="clink">
+      <span class="clink-label">Phone</span>
+      <span class="clink-value">+91 99675 02303</span>
+      <span class="clink-arrow">↗</span>
+    </a>
+  </div>
+  <div class="contact-location fade-up" style="transition-delay:0.2s">Based in Thane, Mumbai, India — open to remote & on-site opportunities</div>
+</section>
+
+<footer>
+  <p>Aditi Dalvi · Software Engineer · 2025</p>
+  <p>Thane, Mumbai · aditidalvi13123@gmail.com</p>
+</footer>
+
+<script>
+// Progress bar
+const bar=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const pct=window.scrollY/(document.documentElement.scrollHeight-window.innerHeight);
+  bar.style.transform='scaleX('+pct+')';
+});
+
+// Custom cursor
+const cur=document.getElementById('cursor');
+const trail=document.getElementById('cursor-trail');
+let tx=0,ty=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{
+  tx=e.clientX;ty=e.clientY;
+  cur.style.left=tx+'px';cur.style.top=ty+'px';
+});
+function animTrail(){
+  cx+=(tx-cx)*0.12;cy+=(ty-cy)*0.12;
+  trail.style.left=cx+'px';trail.style.top=cy+'px';
+  requestAnimationFrame(animTrail);
+}
+animTrail();
+document.querySelectorAll('a,button,.project-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('hovered'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('hovered'));
+});
+
+// Intersection observer for fade-up
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+  });
+},{threshold:0.12});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// Trigger hero fades immediately
+setTimeout(()=>{
+  document.querySelectorAll('#hero .fade-up').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('visible'),i*120);
+  });
+},80);
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aditi Dalvi – Portfolio Solar System</title>
+<meta name="description" content="Aditi Dalvi, Java and Spring Boot backend engineer in Mumbai. Microservices, Kafka, Kubernetes. An interactive 3D portfolio with a plain text summary.">
+<meta name="claude:search" content="Interactive 3D solar system portfolio of Aditi Dalvi, a Java and Spring Boot backend engineer. The sun is the about page and each clickable planet opens a section: experience, projects (with three moons), skills, education, achievements and contact. Built with Three.js.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pbg:#f6f7ff;--ink:#141a2e;--mute:#555c80;--line:#d3d7ea;--acc:#4b3bff;--onacc:#fff;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pbg:#12162e;--ink:#e8ebfa;--mute:#a4abd0;--line:#2a3160;--acc:#9aa6ff;--onacc:#0c0f1d;color-scheme:dark}}
+:root[data-theme="dark"]{--pbg:#12162e;--ink:#e8ebfa;--mute:#a4abd0;--line:#2a3160;--acc:#9aa6ff;--onacc:#0c0f1d;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#05060f;color:#e8ebfa;font:400 16px/1.55 Figtree,system-ui,sans-serif}
+:focus-visible{outline:3px solid #ffd08a;outline-offset:3px}
+#gl{position:fixed;inset:0;touch-action:none;cursor:grab}
+#gl canvas{display:block;width:100%;height:100%}
+#gl.pick{cursor:pointer}
+.brand{position:fixed;left:20px;top:calc(16px + env(safe-area-inset-top,0px));z-index:3;pointer-events:none}
+.brand b{display:block;font:800 clamp(22px,3vw,30px)/1 "Bricolage Grotesque",sans-serif}
+.brand span{color:#a4abd0;font-size:14px}
+.hint{position:fixed;left:20px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;color:#a4abd0;font-size:14px;pointer-events:none;max-width:60vw}
+#labels{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;font:600 14px Figtree,sans-serif;color:#fff;background:rgba(9,11,28,.72);border:1px solid rgba(154,166,255,.55);border-radius:99px;padding:5px 12px;white-space:nowrap;transition:opacity .3s;will-change:transform}
+.lbl:hover{background:#9aa6ff;color:#0c0f1d}
+.flat #labels{position:static;display:flex;flex-direction:column;gap:8px;padding:90px 20px}
+.flat .lbl{position:static;transform:none!important;align-self:flex-start}
+#panel{position:fixed;z-index:5;top:16px;right:16px;bottom:16px;width:min(450px,calc(100vw - 32px));overflow:auto;background:var(--pbg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:26px 26px 30px;transform:translateX(115%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+#panel.open{transform:none;visibility:visible}
+#panel h2{font:800 32px/1.05 "Bricolage Grotesque",sans-serif;margin:0 0 6px;padding-right:90px}
+#panel h3{font:700 22px/1.15 "Bricolage Grotesque",sans-serif;margin:0}
+#panel .sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+#panel ul{margin:10px 0 0;padding-left:20px}#panel li{margin-bottom:9px}
+#panel .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+#panel .tags li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:0}
+#panel h4{margin:20px 0 0;font-size:16px}
+.card{border-top:1px solid var(--line);padding:18px 0 4px;margin-top:14px;scroll-margin-top:8px}
+.card.hl h3{color:var(--acc)}
+#close{position:absolute;top:18px;right:18px;font:600 14px Figtree,sans-serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+.btn{display:inline-block;margin:6px 8px 0 0;padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--acc);color:var(--ink)}
+.btn.p{background:var(--acc);color:var(--onacc)}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 0}.stat div{flex:1 1 110px}.stat b{display:block;font:800 30px "Bricolage Grotesque",sans-serif;color:var(--acc)}.stat span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){#panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:60vh;transform:translateY(115%)}.hint{max-width:90vw}}
+.hint{transition:opacity .4s}
+.tag{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .25s;background:rgba(9,11,28,.82);border:1px solid rgba(154,166,255,.55);border-radius:12px;padding:6px 12px;white-space:nowrap;color:#fff;font:600 14px Figtree,sans-serif;will-change:transform}
+.tag span{display:none;font-size:12px;font-weight:400;color:#c3c9ee}.tag.on{opacity:1}.tag.on span{display:block}.tag.seen{opacity:.6}
+#launch{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;font:700 18px "Bricolage Grotesque",sans-serif;padding:14px 34px;border-radius:99px;border:2px solid #9aa6ff;background:#9aa6ff;color:#0c0f1d;cursor:pointer}
+#launch:hover{background:#ffd08a;border-color:#ffd08a}
+#launch[hidden],#menu[hidden]{display:none}
+#count{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4;font:800 clamp(56px,13vw,150px) "Bricolage Grotesque",sans-serif;color:#fff;text-shadow:0 0 40px rgba(154,166,255,.8)}
+#menubtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;font:600 14px Figtree,sans-serif;background:rgba(9,11,28,.72);color:#fff;border:1px solid rgba(154,166,255,.55);border-radius:99px;padding:8px 16px;cursor:pointer}
+#menu{position:fixed;right:16px;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;flex-direction:column;gap:4px;background:rgba(9,11,28,.92);border:1px solid rgba(154,166,255,.55);border-radius:14px;padding:8px}
+#menu button{font:500 15px Figtree,sans-serif;text-align:left;background:transparent;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}#menu button:hover{background:#9aa6ff;color:#0c0f1d}
+#mute{position:fixed;right:92px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;font:600 14px Figtree,sans-serif;background:rgba(9,11,28,.72);color:#fff;border:1px solid rgba(154,166,255,.55);border-radius:99px;padding:8px 16px;cursor:pointer}
+.plain:not(.show){position:fixed;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.plain.show{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--pbg);color:var(--ink);padding:24px}
+.plain .pin{max-width:760px;margin:0 auto;padding-bottom:70px}
+.plain h1{font:800 clamp(34px,6vw,54px)/1.05 "Bricolage Grotesque",sans-serif;margin:26px 0 6px}
+.plain h2{font:800 28px/1.1 "Bricolage Grotesque",sans-serif;margin:40px 0 12px;border-top:1px solid var(--line);padding-top:24px}
+.plain h3{font:700 21px/1.15 "Bricolage Grotesque",sans-serif;margin:0}.plain h4{margin:18px 0 0;font-size:16px}
+.plain .sub{color:var(--mute);margin:4px 0 12px}.plain ul{padding-left:20px}.plain li{margin-bottom:8px}
+.plain ul.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.plain .tags li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:0}
+.plain .btn{font:600 16px Figtree,sans-serif;background:transparent;color:var(--ink);cursor:pointer}.plain .btn.p{background:var(--acc);color:var(--onacc)}
+#skip{position:fixed;right:16px;top:calc(16px + env(safe-area-inset-top,0px));z-index:3;font:600 14px Figtree,sans-serif;background:rgba(9,11,28,.72);color:#fff;border:1px solid rgba(154,166,255,.55);border-radius:99px;padding:8px 16px;cursor:pointer}
+#skip:hover{background:#9aa6ff;color:#0c0f1d}
+#prog{position:fixed;left:20px;top:calc(70px + env(safe-area-inset-top,0px));z-index:3;font-size:13px;color:#a4abd0;pointer-events:none}
+#done{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:7;width:min(440px,calc(100vw - 32px));background:var(--pbg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+#done[hidden]{display:none}#done h3{font:800 24px "Bricolage Grotesque",sans-serif;margin:0 0 6px}#done p{margin:0 0 10px}
+#done .btn{font:600 16px Figtree,sans-serif;background:transparent;color:var(--ink);cursor:pointer}#done .btn.p{background:var(--acc);color:var(--onacc)}
+</style>
+</head>
+<body>
+<div class="brand"><b>Aditi Dalvi</b><span>Backend engineer, Mumbai</span></div>
+<div id="gl" aria-hidden="true"></div>
+<div id="labels"></div>
+<button id="launch" type="button">Launch ▲</button>
+<div id="count" aria-live="assertive"></div>
+<button id="menubtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<button id="mute" type="button" aria-pressed="false">Sound on</button>
+<nav id="menu" aria-label="Portfolio sections" hidden></nav>
+<p class="hint" id="hint">Your ship is ready on its home planet. Launch when you are.</p>
+<aside id="panel" role="dialog" aria-modal="false" aria-labelledby="ptitle"><button id="close" type="button">Back to orbit</button><div id="pbody"></div></aside>
+<div id="plain" class="plain" role="region" aria-label="Plain text summary of the portfolio" inert><div class="pin"><button id="pclose" type="button" class="btn">Back to the solar system</button><h1>Aditi Dalvi</h1><p class="sub">Backend engineer · Java, Spring Boot, microservices · Mumbai, India</p><p><a class="btn p" href="mailto:aditidalvi13123@gmail.com">Email me</a><a class="btn" id="resume" href="mailto:aditidalvi13123@gmail.com?subject=Resume%20request">Request my resume</a></p>
+<section><h2>About me</h2><p>I build scalable backend systems: microservices, REST APIs, SQL optimization, testing and observability, backed by strong fundamentals in data structures, algorithms and system design.</p><div class="stat"><div><b>18%</b><span>throughput gain at DTDC</span></div><div><b>45%</b><span>faster SQL query</span></div><div><b>72%</b><span>test coverage, from 40%</span></div></div></section>
+<section><h2>Experience</h2><h3>DTDC</h3><p class="sub">Software Engineering Intern, Thane, Jan – Jun 2026</p><ul class="tags"><li>Java</li><li>Spring Boot</li><li>SQL</li><li>Multithreading</li><li>Observability</li><li>REST APIs</li></ul><ul><li>Refactored core Java microservices and removed duplicated logic across shipment-tracking services, lifting backend throughput by 18%.</li><li>Fixed edge-case defects in the order management pipeline, reducing shipment status sync failures by 25%.</li><li>Migrated the Delivery Instruction integration from SOAP to REST and tuned a cross-database query on a mainframe table, cutting query time by 45%.</li><li>Added MDC-based correlation IDs across backend processes and raised JUnit coverage from 40% to 72%, cutting incident log-tracing time by 35%.</li></ul></section>
+<section><h2>Projects</h2><div class="card" id="pj0"><h3>OrderFlow</h3><p class="sub">Distributed order processing platform, Jul – Aug 2026</p><ul class="tags"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>Kubernetes</li><li>Prometheus</li><li>Grafana</li></ul><ul><li>Four Kafka-connected services use the Saga pattern to keep booking, payment and courier notification consistent. All injected mid-transaction failures were compensated automatically.</li><li>Idempotent, JWT-secured booking APIs removed duplicate consignments under 1,000+ concurrent retries. Redis caching cut tracking-lookup latency by 55%.</li><li>Runs on Kubernetes with autoscaling from 2 to 8 pods, recovering in under 10 seconds, and is traceable per consignment in Prometheus and Grafana.</li></ul></div><div class="card" id="pj1"><h3>Enterprise eCommerce Platform</h3><p class="sub">Distributed microservices, Apr – Jun 2026</p><ul class="tags"><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>PostgreSQL</li><li>Hibernate/JPA</li><li>Docker</li></ul><ul><li>Five services cover catalog, cart, inventory, checkout and orders. Stock is reserved at checkout, so items can’t be oversold.</li><li>20+ REST APIs with validation, centralized exception handling and structured logging.</li><li>All customer and admin endpoints use JWT authentication and role-based access control.</li></ul></div><div class="card" id="pj2"><h3>AI Email Copilot</h3><p class="sub">Event-driven microservices, Jun – Aug 2025</p><ul class="tags"><li>Spring Boot</li><li>Spring AI</li><li>Chrome Extension</li><li>Prompt engineering</li></ul><ul><li>An event-driven service processes 1,000+ inbound email events and cut AI reply-generation latency by 70%.</li><li>10+ REST APIs draft tone-matched replies from the full email thread.</li><li>A Chrome extension in the Gmail compose window cut end-to-end reply time by 75%.</li></ul></div></section>
+<section><h2>Skills</h2><h4>Backend</h4><ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>Spring AI</li><li>Hibernate</li><li>JPA</li><li>REST APIs</li><li>Microservices</li></ul><h4>Infrastructure</h4><ul class="tags"><li>Kafka</li><li>Redis</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li><li>Maven</li><li>Git</li></ul><h4>Data</h4><ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>SQL tuning</li></ul><h4>Practices</h4><ul class="tags"><li>Observability</li><li>Unit and integration testing</li><li>Event-driven design</li><li>System design</li><li>Agile</li></ul><h4>Also</h4><ul class="tags"><li>Python</li><li>JavaScript</li><li>Chrome extensions</li></ul></section>
+<section><h2>Education</h2><h3>B.Tech, Computer Science Engineering</h3><p class="sub">G H Raisoni University, Amravati, 2022 – 2026</p><p>CGPA 7.8</p><p>Core subjects: data structures and algorithms, object-oriented programming, system design, DBMS, operating systems and computer networks.</p></section>
+<section><h2>Achievements</h2><ul><li>Top 19% globally on LeetCode, rating 1652.</li><li>Model Context Protocol and Claude Code in Action, Anthropic.</li><li>Full-Stack Web Development Bootcamp, Udemy.</li></ul></section>
+<section><h2>Contact</h2><p>I’m looking for backend and platform roles where correctness under load matters. Email is the fastest way to reach me.</p><a class="btn p" href="mailto:aditidalvi13123@gmail.com">aditidalvi13123@gmail.com</a><a class="btn" href="https://github.com/aditidalvi3" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/aditi-dalvi13" rel="noopener">LinkedIn</a><p class="sub" style="margin-top:16px">Mumbai, India</p></section>
+</div></div>
+<button id="skip" type="button">Skip the tour</button>
+<div id="prog">0 of 7 planets visited</div>
+<div id="done" role="status" hidden><h3>Mission complete</h3><p>You’ve visited every planet. If you liked what you found, let’s talk.</p><a class="btn p" href="mailto:aditidalvi13123@gmail.com">Email me</a><button id="dclose" type="button" class="btn">Keep exploring</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),MAIL='aditidalvi13123@gmail.com';
+const tags=a=>'<ul class="tags">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const proj=[
+ ['OrderFlow','Distributed order processing platform, Jul – Aug 2026',['Java','Spring Boot','Kafka','PostgreSQL','Redis','Docker','Kubernetes','Prometheus','Grafana'],['Four Kafka-connected services use the Saga pattern to keep booking, payment and courier notification consistent. All injected mid-transaction failures were compensated automatically.','Idempotent, JWT-secured booking APIs removed duplicate consignments under 1,000+ concurrent retries. Redis caching cut tracking-lookup latency by 55%.','Runs on Kubernetes with autoscaling from 2 to 8 pods, recovering in under 10 seconds, and is traceable per consignment in Prometheus and Grafana.']],
+ ['Enterprise eCommerce Platform','Distributed microservices, Apr – Jun 2026',['Spring Boot','Spring Security','JWT','PostgreSQL','Hibernate/JPA','Docker'],['Five services cover catalog, cart, inventory, checkout and orders. Stock is reserved at checkout, so items can’t be oversold.','20+ REST APIs with validation, centralized exception handling and structured logging.','All customer and admin endpoints use JWT authentication and role-based access control.']],
+ ['AI Email Copilot','Event-driven microservices, Jun – Aug 2025',['Spring Boot','Spring AI','Chrome Extension','Prompt engineering'],['An event-driven service processes 1,000+ inbound email events and cut AI reply-generation latency by 70%.','10+ REST APIs draft tone-matched replies from the full email thread.','A Chrome extension in the Gmail compose window cut end-to-end reply time by 75%.']]];
+const C={
+ sun:{t:'About me',s:'Java and Spring Boot engineer',b:()=>'<p>I build scalable backend systems: microservices, REST APIs, SQL optimization, testing and observability, backed by strong fundamentals in data structures, algorithms and system design.</p><div class="stat"><div><b>18%</b><span>throughput gain at DTDC</span></div><div><b>45%</b><span>faster SQL query</span></div><div><b>72%</b><span>test coverage, from 40%</span></div></div><p>This is home base. Click any planet to fly there and find out what it holds.</p><a class="btn p" href="mailto:'+MAIL+'">Email me</a>'},
+ experience:{t:'Experience',s:'The planet closest to the sun',b:()=>'<h3>DTDC</h3><p class="sub">Software Engineering Intern, Thane, Jan – Jun 2026</p>'+tags(['Java','Spring Boot','SQL','Multithreading','Observability','REST APIs'])+'<ul><li>Refactored core Java microservices and removed duplicated logic across shipment-tracking services, lifting backend throughput by 18%.</li><li>Fixed edge-case defects in the order management pipeline, reducing shipment status sync failures by 25%.</li><li>Migrated the Delivery Instruction integration from SOAP to REST and tuned a cross-database query on a mainframe table, cutting query time by 45%.</li><li>Added MDC-based correlation IDs across backend processes and raised JUnit coverage from 40% to 72%, cutting incident log-tracing time by 35%.</li></ul>'},
+ projects:{t:'Projects',s:'Three moons, three systems',b:()=>proj.map((p,i)=>'<div class="card" id="pj'+i+'"><h3>'+p[0]+'</h3><p class="sub">'+p[1]+'</p>'+tags(p[2])+'<ul>'+p[3].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('')},
+ skills:{t:'Skills',s:'The ringed planet',b:()=>'<h4>Backend</h4>'+tags(['Java','Spring Boot','Spring Security','Spring AI','Hibernate','JPA','REST APIs','Microservices'])+'<h4>Infrastructure</h4>'+tags(['Kafka','Redis','Docker','Kubernetes','CI/CD','Maven','Git'])+'<h4>Data</h4>'+tags(['PostgreSQL','MySQL','MongoDB','SQL tuning'])+'<h4>Practices</h4>'+tags(['Observability','Unit and integration testing','Event-driven design','System design','Agile'])+'<h4>Also</h4>'+tags(['Python','JavaScript','Chrome extensions'])},
+ education:{t:'Education',s:'Where it started',b:()=>'<h3>B.Tech, Computer Science Engineering</h3><p class="sub">G H Raisoni University, Amravati, 2022 – 2026</p><p>CGPA 7.8</p><p>Core subjects: data structures and algorithms, object-oriented programming, system design, DBMS, operating systems and computer networks.</p>'},
+ achievements:{t:'Achievements',s:'Proof of practice',b:()=>'<ul><li>Top 19% globally on LeetCode, rating 1652.</li><li>Model Context Protocol and Claude Code in Action, Anthropic.</li><li>Full-Stack Web Development Bootcamp, Udemy.</li></ul>'},
+ contact:{t:'Contact',s:'The farthest planet, one message away',b:()=>'<p>I’m looking for backend and platform roles where correctness under load matters. Email is the fastest way to reach me.</p><a class="btn p" href="mailto:'+MAIL+'">'+MAIL+'</a><a class="btn" href="https://github.com/aditidalvi3" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/aditi-dalvi13" rel="noopener">LinkedIn</a><p class="sub" style="margin-top:16px">Mumbai, India</p>'}
+};
+const panel=$('#panel'),pbody=$('#pbody');let lastBtn=null;
+function openPanel(id,sub){const c=C[id];
+  pbody.innerHTML='<h2 id="ptitle">'+c.t+'</h2><p class="sub">'+c.s+'</p>'+c.b();
+  panel.classList.add('open');panel.scrollTop=0;if(typeof prog==='function')prog();
+  if(sub!=null){const e=$('#pj'+sub);if(e){e.classList.add('hl');setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+  $('#close').focus({preventScroll:true});
+}
+
+/* ---------- synthesized sound (Web Audio, no files) ---------- */
+const SND=(()=>{let c,m,eg,ef,on=true;
+ function init(){if(c){c.resume&&c.resume();return}
+  try{c=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  m=c.createGain();m.gain.value=on?.7:0;m.connect(c.destination);
+  [55,55.4,82.4].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=i<2?'sine':'triangle';o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(m);o.start()});
+  const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const n=c.createBufferSource();n.buffer=b;n.loop=true;ef=c.createBiquadFilter();ef.type='lowpass';ef.frequency.value=200;eg=c.createGain();eg.gain.value=0;n.connect(ef);ef.connect(eg);eg.connect(m);n.start()}
+ function beep(f,d,t,v,at){if(!c)return;d=d||.15;const o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+(at||0);o.type=t||'sine';o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v||.25,t0+.01);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(m);o.start(t0);o.stop(t0+d+.05)}
+ return{init,beep,
+  engine(l){if(eg){eg.gain.setTargetAtTime(l*.35,c.currentTime,.1);ef.frequency.setTargetAtTime(150+l*900,c.currentTime,.1)}},
+  chime(){beep(660,.5,'sine',.2);beep(880,.5,'sine',.18,.12);beep(1320,.8,'sine',.14,.24)},
+  tick(){beep(520,.12,'square',.08)},go(){beep(880,.5,'square',.1)},blip(){beep(1400,.06,'sine',.06)},
+  set(v){on=v;if(m)m.gain.setTargetAtTime(v?.7:0,c.currentTime,.05)},get on(){return on}}})();
+/* ---------- 3D scene ---------- */
+const DEFS=[
+ {id:'experience',orbit:7,sp:.22,size:.9,cols:['#e07a3f','#f2b36b','#a84a22']},
+ {id:'projects',orbit:12,sp:.16,size:1.5,cols:['#3b6fe0','#7fa6ff','#1f3d8f'],moons:3},
+ {id:'skills',orbit:17.5,sp:.12,size:1.3,cols:['#c9a23a','#efd98a','#8a6d1f'],ring:1},
+ {id:'education',orbit:22.5,sp:.09,size:1.05,cols:['#146b60','#2bb3a1','#c9f2e8'],land:1,cloud:1},
+ {id:'achievements',orbit:27,sp:.07,size:.85,cols:['#b04fd1','#e0a3f2','#6b2a85']},
+ {id:'contact',orbit:31,sp:.055,size:.65,cols:['#dfe6f5','#9fb3d9','#6b7fa8']},
+ {id:'sun',orbit:36.5,sp:.05,size:1.6,cols:['#1f5fae','#3fae6b','#b9e3a0'],land:1,cloud:1}];
+const ORDER=['sun','experience','projects','skills','education','achievements','contact'];
+const seen=new Set(),tagBox=$('#labels'),menu=$('#menu'),mbtn=$('#menubtn');
+function mkTag(id){const d=document.createElement('div');d.className='tag';d.innerHTML='<b>'+C[id].t+'</b><span>'+C[id].s+'</span>';tagBox.appendChild(d);return d}
+ORDER.forEach(id=>{const b=document.createElement('button');b.type='button';b.textContent=C[id].t;b.addEventListener('click',()=>{lastBtn=mbtn;menu.hidden=true;mbtn.setAttribute('aria-expanded','false');fly(id)});menu.appendChild(b)});
+mbtn.addEventListener('click',()=>{const o=menu.hidden;menu.hidden=!o;mbtn.setAttribute('aria-expanded',String(o))});
+$('#mute').addEventListener('click',e=>{SND.init();SND.set(!SND.on);e.target.textContent=SND.on?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',String(!SND.on))});
+addEventListener('pointerdown',()=>SND.init(),{once:true});
+const plain=$('#plain'),RESUME='';
+if(RESUME)$('#resume').href=RESUME;
+function showPlain(o){plain.classList.toggle('show',o);if(o){plain.removeAttribute('inert');plain.scrollTop=0;$('#pclose').focus()}else{plain.setAttribute('inert','');$('#skip').focus()}}
+$('#skip').addEventListener('click',()=>showPlain(true));$('#pclose').addEventListener('click',()=>showPlain(false));
+function prog(){$('#prog').textContent=seen.size>=7?'All 7 planets visited':seen.size+' of 7 planets visited'}
+let done=false;function finish(){done=true;$('#done').hidden=false;SND.chime();SND.beep(1760,.9,'sine',.1,.4)}
+$('#dclose').addEventListener('click',()=>{$('#done').hidden=true});
+let API=null;
+try{
+const el=$('#gl'),V=THREE.Vector3,rnd=Math.random;
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(R.domElement);
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,800);
+S.add(new THREE.AmbientLight(0x4a5590,.7));S.add(new THREE.PointLight(0xfff0d0,2.2,0,1.2));
+function tex(cols,land){const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');x.fillStyle=cols[0];x.fillRect(0,0,1024,512);
+  if(land){for(let i=0;i<26;i++){const cx=rnd()*1024,cy=90+rnd()*330;x.fillStyle=cols[1];for(let k=0;k<14;k++){x.globalAlpha=.9;x.beginPath();x.arc(cx+(rnd()-.5)*110,cy+(rnd()-.5)*60,8+rnd()*26,0,7);x.fill()}
+    x.fillStyle=cols[2];for(let k=0;k<5;k++){x.globalAlpha=.5;x.beginPath();x.arc(cx+(rnd()-.5)*60,cy+(rnd()-.5)*30,5+rnd()*12,0,7);x.fill()}}
+    x.globalAlpha=.85;x.fillStyle='#f2f6ff';x.fillRect(0,0,1024,22);x.fillRect(0,490,1024,22)}
+  else{for(let i=0;i<60;i++){x.globalAlpha=.22+rnd()*.25;x.fillStyle=cols[(rnd()*3)|0];const y=rnd()*512,hh=5+rnd()*40,ph=rnd()*6,am=1+rnd()*6;x.beginPath();x.moveTo(0,y);for(let k=0;k<=1024;k+=16)x.lineTo(k,y+Math.sin(k/70+ph)*am);for(let k=1024;k>=0;k-=16)x.lineTo(k,y+hh+Math.sin(k/70+ph)*am);x.fill()}
+    x.globalAlpha=.35;x.fillStyle=cols[2];x.beginPath();x.ellipse(rnd()*900+60,200+rnd()*120,34,16,0,0,7);x.fill()}
+  x.globalAlpha=1;const g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'rgba(0,0,0,.35)');g.addColorStop(.25,'rgba(0,0,0,0)');g.addColorStop(.75,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=g;x.fillRect(0,0,1024,512);
+  const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+function glow(a,b,c){const c2=document.createElement('canvas');c2.width=c2.height=128;const x=c2.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,a);g.addColorStop(.35,b);g.addColorStop(1,c);x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c2)}
+const add=THREE.AdditiveBlending;
+for(const [n,sz] of [[1400,.9],[300,1.8]]){const a=[];for(let i=0;i<n;i++){const v=new V(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(180+rnd()*200);a.push(v.x,v.y,v.z)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xcfd6ff,size:sz,sizeAttenuation:false})))}
+const sunMesh=new THREE.Mesh(new THREE.SphereGeometry(3,48,48),new THREE.MeshBasicMaterial({map:tex(['#ffb43c','#ffd86b','#ff7a1a'])}));S.add(sunMesh);
+const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:glow('rgba(255,230,160,1)','rgba(255,170,60,.35)','rgba(255,120,20,0)'),blending:add,depthWrite:false}));sg.scale.set(18,18,1);S.add(sg);
+const beacon=new THREE.Sprite(new THREE.SpriteMaterial({map:glow('rgba(170,240,255,1)','rgba(80,200,255,.35)','rgba(80,200,255,0)'),blending:add,depthWrite:false,depthTest:false}));beacon.visible=false;S.add(beacon);
+const atm=col=>new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(col)}},vertexShader:'varying vec3 n;varying vec3 v;void main(){n=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);v=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',fragmentShader:'uniform vec3 c;varying vec3 n;varying vec3 v;void main(){float f=min(1.,pow(abs(dot(n,v)),1.6)*1.8);gl_FragColor=vec4(c,f);}',transparent:true,blending:add,depthWrite:false,side:THREE.BackSide});
+function cloudTex(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');for(let i=0;i<70;i++){const px=rnd()*512,py=30+rnd()*196,r=10+rnd()*34,g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}return new THREE.CanvasTexture(c)}
+[[-120,40,-220,150,80,255,340],[160,-30,-200,40,190,200,300],[0,90,240,255,90,140,280]].forEach(([x,y,z,r,g,b,sz])=>{const n=new THREE.Sprite(new THREE.SpriteMaterial({map:glow('rgba('+r+','+g+','+b+',.32)','rgba('+r+','+g+','+b+',.1)','rgba(0,0,0,0)'),blending:add,depthWrite:false}));n.position.set(x,y,z);n.scale.set(sz,sz,1);S.add(n)});
+const belt=new THREE.Points((()=>{const a=[];for(let i=0;i<700;i++){const t=rnd()*7,r=24.2+rnd()*1.2;a.push(Math.cos(t)*r,(rnd()-.5)*.4,Math.sin(t)*r)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));return g})(),new THREE.PointsMaterial({color:0xb9bfd8,size:.09}));S.add(belt);
+const NT=90,tp=new Float32Array(NT*3),tc=new Float32Array(NT*3),ta=new Float32Array(NT).fill(1),tmp=new V();let ti=0;
+const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(tp,3));tg.setAttribute('color',new THREE.BufferAttribute(tc,3));
+const trail=new THREE.Points(tg,new THREE.PointsMaterial({size:.16,vertexColors:true,blending:add,transparent:true,depthWrite:false}));trail.frustumCulled=false;S.add(trail);
+/* planets */
+const bodies=[],pickables=[];
+DEFS.forEach((d,i)=>{
+  const pts=[];for(let k=0;k<=160;k++){const a=k/160*Math.PI*2;pts.push(new V(Math.cos(a)*d.orbit,0,Math.sin(a)*d.orbit))}
+  S.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x4a5399,transparent:true,opacity:.3})));
+  const grp=new THREE.Group(),m=new THREE.Mesh(new THREE.SphereGeometry(d.size,40,40),new THREE.MeshLambertMaterial({map:tex(d.cols,d.land)}));m.userData={id:d.id};grp.add(m);pickables.push(m);
+  grp.add(new THREE.Mesh(new THREE.SphereGeometry(d.size*1.16,32,32),atm(d.cols[1])));
+  let cl=null;if(d.cloud){cl=new THREE.Mesh(new THREE.SphereGeometry(d.size*1.025,40,40),new THREE.MeshLambertMaterial({map:cloudTex(),transparent:true,opacity:.75,depthWrite:false}));grp.add(cl)}
+  if(d.ring){const ri=d.size*1.5,ro=d.size*2.9,g=new THREE.RingGeometry(ri,ro,96),pp=g.attributes.position,uv=g.attributes.uv,t=new V();
+    for(let k=0;k<pp.count;k++){t.fromBufferAttribute(pp,k);uv.setXY(k,(t.length()-ri)/(ro-ri),.5)}
+    const rc=document.createElement('canvas');rc.width=256;rc.height=2;const rx=rc.getContext('2d');
+    for(let k=0;k<256;k+=2){rx.fillStyle='rgba(233,210,138,'+((k>150&&k<165)?.05:.2+rnd()*.6)+')';rx.fillRect(k,0,2,2)}
+    const r=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(rc),side:2,transparent:true,depthWrite:false}));r.rotation.x=Math.PI/2.4;grp.add(r)}
+  const moons=[];
+  for(let k=0;k<(d.moons||0);k++){const mm=new THREE.Mesh(new THREE.SphereGeometry(.34,24,24),new THREE.MeshLambertMaterial({map:tex(['#d8dcef','#9aa3c8','#6b749c'])}));mm.userData={id:'projects',sub:k};grp.add(mm);pickables.push(mm);moons.push({m:mm,r:d.size+1.1+k*.8,a:k*2.1,s:.9-k*.2})}
+  S.add(grp);
+  bodies.push({id:d.id,d,grp,mesh:m,cl,moons,ang:d.id==='sun'?0:i*1.2+.4,pos:grp.position,size:d.size,tag:mkTag(d.id),off:d.size+.5,dist:d.size*5+4+(d.moons?3:0)});
+});
+const home=bodies.find(b=>b.id==='sun');
+/* ship: nose points along +Z */
+const ship=new THREE.Group(),mw=new THREE.MeshLambertMaterial({color:0xe8ebfa}),mo=new THREE.MeshLambertMaterial({color:0xff6a3d});
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,.5,16).rotateX(Math.PI/2),mw),nose=new THREE.Mesh(new THREE.ConeGeometry(.09,.24,16).rotateX(Math.PI/2),mo);nose.position.z=.37;
+const cock=new THREE.Mesh(new THREE.SphereGeometry(.07,16,16),new THREE.MeshBasicMaterial({color:0x7fd8ff}));cock.position.set(0,.07,.12);cock.scale.set(1,.8,1.4);
+const wing=new THREE.Mesh(new THREE.BoxGeometry(.38,.02,.18),mo);wing.position.z=-.17;const fin=new THREE.Mesh(new THREE.BoxGeometry(.02,.16,.16),mo);fin.position.set(0,.1,-.2);
+const flame=new THREE.Mesh(new THREE.ConeGeometry(.07,.35,12).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffa040,blending:add,transparent:true,opacity:.9}));flame.position.z=-.42;
+const sl=new THREE.PointLight(0x9fd0ff,.7,6);
+const noz=new THREE.Mesh(new THREE.CylinderGeometry(.06,.085,.08,12).rotateX(Math.PI/2),new THREE.MeshLambertMaterial({color:0x2a2f4a}));noz.position.z=-.29;
+const strp=new THREE.Mesh(new THREE.CylinderGeometry(.103,.106,.05,16).rotateX(Math.PI/2),mo);strp.position.z=.02;
+ship.add(noz,strp);
+for(let k=0;k<3;k++){const a=k*2.094+1.57,leg=new THREE.Mesh(new THREE.BoxGeometry(.018,.018,.22),mw);leg.position.set(Math.cos(a)*.13,Math.sin(a)*.13,-.22);leg.rotateOnAxis(new V(-Math.sin(a),Math.cos(a),0),-.35);ship.add(leg)}
+ship.add(body,nose,cock,wing,fin,flame,sl);
+const pad=new THREE.Mesh(new THREE.CylinderGeometry(.34,.38,.04,24),new THREE.MeshLambertMaterial({color:0x2a2f4a}));pad.position.y=home.size;home.grp.add(pad);
+home.grp.add(ship);ship.position.set(0,home.size+.27,0);ship.rotation.x=-Math.PI/2;
+/* state */
+const O=new V(),lookV=new V(),tgt=new V(),sh={m:'pad',t:0,from:new V(),dur:3,body:null,off:new V(),dest:new V(),fwd:new V(0,1,0),pend:null,sub:null};
+let mode='ground',focus=null,hover=null,run=false,yaw=.35,pitch=.62,dist=60,ovDist=70,W=1,H=1;
+const mobile=()=>innerWidth<760;
+function fit(){W=innerWidth;H=innerHeight;R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();ovDist=Math.min(130,W/H<1?108:72)}
+addEventListener('resize',fit);fit();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,SP=reduce?.25:1;
+function toOrbit(){const o=cam.position.clone().sub(lookV),d=o.length();dist=d;yaw=Math.atan2(o.x,o.z);pitch=Math.max(.12,Math.min(1.45,Math.asin(o.y/d)));tgt.copy(lookV)}
+function launch(){if(sh.m!=='pad')return;sh.m='count';SND.init();SND.tick();$('#launch').hidden=true;let n=3;const c=$('#count');c.textContent=n;
+  const iv=setInterval(()=>{n--;if(n>0){c.textContent=n;SND.tick()}else{clearInterval(iv);SND.go();c.textContent='Liftoff';setTimeout(()=>{c.textContent=''},1000);S.attach(ship);sh.m='lift';sh.t=0;mode='lift';run=true}},900)}
+$('#launch').addEventListener('click',launch);
+function arrive(b,sub){SND.chime();sh.m='hover';mode='focus';focus=b;seen.add(b.id);toOrbit();openPanel(b.id,sub)}
+function obst(skip){const a=[{c:O,r:4.6}];bodies.forEach(b=>{if(b!==skip)a.push({c:b.pos.clone(),r:b.d.ring?b.size*3+.4:b.d.moons?b.size+3.2:b.size*1.5+.5})});return a}
+function detour(A,B,skip){const ob=obst(skip),wps=[];
+  for(let it=0;it<8;it++){const P=[A,...wps,B];let fixed=false;
+    for(let k=0;k<P.length-1&&!fixed;k++){const a=P[k],b=P[k+1],ab=b.clone().sub(a),L2=ab.lengthSq();
+      for(const o of ob){const t=L2>0?Math.max(0,Math.min(1,o.c.clone().sub(a).dot(ab)/L2)):0,cp=a.clone().addScaledVector(ab,t);let dv=cp.sub(o.c);
+        if(dv.length()<o.r*.98){if(dv.length()<.05){dv=ab.clone().cross(new V(0,1,0));if(dv.lengthSq()<1e-6)dv.set(1,0,0)}
+          wps.splice(k,0,o.c.clone().addScaledVector(dv.normalize().add(new V(0,.25,0)).normalize(),o.r*1.6));fixed=true;break}}}
+    if(!fixed)break}
+  return wps}
+function startFly(id,sub){const b=bodies.find(x=>x.id===id);
+  if(sh.m==='pad'||sh.m==='count'||sh.m==='lift'){sh.pend=[id,sub];launch();return}
+  if(sh.m==='hover'&&sh.body===b){focus=b;mode='focus';seen.add(b.id);toOrbit();openPanel(id,sub);return}
+  sh.from.copy(ship.position);ship.getWorldDirection(sh.fwd);sh.body=b;sh.sub=sub;sh.t=0;
+  const d=sh.from.clone().sub(b.pos);d.y=0;if(d.lengthSq()<1e-3)d.set(1,0,0);d.normalize();
+  sh.off.copy(d).multiplyScalar(b.size*2.6+1.4);sh.off.y=b.size*.5+.3;
+  sh.dest.copy(b.pos).add(sh.off);sh.wps=detour(sh.from,sh.dest,b);{const P=[sh.from,...sh.wps,sh.dest];let L=0;for(let j=1;j<P.length;j++)L+=P[j].distanceTo(P[j-1]);sh.dur=Math.max(2.8,Math.min(7.5,L/8))}
+  sh.m='fly';mode='fly';focus=null;panel.classList.remove('open');SND.beep(300,.3,'triangle',.15)}
+/* input */
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null,moved=0;
+const free=()=>mode==='overview'||mode==='focus';
+function hit(e){mv.set(e.clientX/W*2-1,-(e.clientY/H)*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(pickables)[0];return h&&h.object.userData}
+el.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};moved=0;el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{
+  if(down&&e.buttons){const dx=e.clientX-down.x,dy=e.clientY-down.y;down.x=e.clientX;down.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(free()){yaw-=dx*.005;pitch=Math.max(.12,Math.min(1.45,pitch+dy*.005))}}
+  else if(free()){const u=hit(e);const nh=u?bodies.find(b=>b.id===u.id):null;if(nh&&nh!==hover)SND.blip();hover=nh;el.classList.toggle('pick',!!u)}});
+el.addEventListener('pointerup',e=>{if(down&&moved<6&&(free()||mode==='fly')){const u=hit(e);if(u)startFly(u.id,u.sub)}down=null});
+el.addEventListener('wheel',e=>{e.preventDefault();ovDist=Math.max(22,Math.min(130,ovDist*(1+e.deltaY*.0012)))},{passive:false});
+/* loop */
+const proj3=new V(),vo={x:0,y:0};let last=performance.now();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;
+  sunMesh.rotation.y+=dt*.05;belt.rotation.y+=dt*.012;{const pz=18+Math.sin(now/900)*.9;sg.scale.set(pz,pz,1)}
+  bodies.forEach(b=>{if(run)b.ang+=b.d.sp*dt*SP*.6;b.grp.position.set(Math.cos(b.ang)*b.d.orbit,0,Math.sin(b.ang)*b.d.orbit);b.mesh.rotation.y+=dt*(run?.35:.05);if(b.cl)b.cl.rotation.y+=dt*.06;
+    b.moons.forEach(o=>{o.a+=dt*o.s*SP;o.m.position.set(Math.cos(o.a)*o.r,Math.sin(o.a*.7)*.35,Math.sin(o.a)*o.r)})});
+  /* ship */
+  let fl=0;
+  if(sh.m==='count'){fl=.2;ship.position.x=(rnd()-.5)*.012}
+  else if(sh.m==='lift'){sh.t+=dt;ship.position.addScaledVector(sh.fwd,(.3+sh.t*2.4)*dt);fl=.28;
+    if(sh.t>2.6){sh.m='idle';if(sh.pend){const p=sh.pend;sh.pend=null;startFly(p[0],p[1])}else{mode='overview';toOrbit();$('#hint').textContent='Click a planet to fly there. Hover over one to find out what it is.';$('#hint').style.opacity=1}}}
+  else if(sh.m==='fly'){sh.t+=dt;const u=Math.min(sh.t/sh.dur,1),e=u<.5?2*u*u:1-Math.pow(2-2*u,2)/2;
+    sh.dest.copy(sh.body.pos).add(sh.off);const cur=new THREE.CatmullRomCurve3([sh.from,...sh.wps,sh.dest],false,'centripetal');
+    
+    ship.position.copy(cur.getPointAt(e));
+    if(u<1)for(const o of obst(sh.body)){const dv=ship.position.clone().sub(o.c),dl=dv.length();if(dl<o.r*.85&&dl>.01)ship.position.copy(o.c).addScaledVector(dv.normalize(),o.r*.85)}
+    const f=cur.getPointAt(Math.min(1,e+.06)).sub(ship.position);if(u<1&&f.length()>.01){sh.fwd.lerp(f.normalize(),.08).normalize();ship.lookAt(ship.position.clone().add(sh.fwd))}
+    fl=1-u*.75;if(u>=1)arrive(sh.body,sh.sub)}
+  else if(sh.m==='hover'){const t=sh.body;ship.position.copy(t.pos).add(sh.off);ship.position.y+=Math.sin(now/700)*.05;ship.lookAt(t.pos);fl=.15}
+  flame.visible=fl>.05;flame.scale.set(1,fl*(1+rnd()*.3),1);
+  if(fl>.3){tmp.set(0,0,-.5);ship.localToWorld(tmp);tp[ti*3]=tmp.x+(rnd()-.5)*.05;tp[ti*3+1]=tmp.y+(rnd()-.5)*.05;tp[ti*3+2]=tmp.z+(rnd()-.5)*.05;ta[ti]=0;ti=(ti+1)%NT}
+  for(let i=0;i<NT;i++){ta[i]=Math.min(1,ta[i]+dt*1.1);const k=1-ta[i];tc[i*3]=k;tc[i*3+1]=k*.55;tc[i*3+2]=k*.2}
+  tg.attributes.position.needsUpdate=true;tg.attributes.color.needsUpdate=true;SND.engine(fl);
+  /* camera */
+  if(mode==='ground'){cam.position.set(home.pos.x+2.3,home.size+.55,home.pos.z+.9);lookV.set(home.pos.x,home.size+.38,home.pos.z);cam.lookAt(lookV)}
+  else if(mode==='lift'||mode==='fly'){const w=ship.position.clone().addScaledVector(sh.fwd,-3.4);w.y+=1.3;cam.position.lerp(w,.09);lookV.lerp(ship.position.clone().addScaledVector(sh.fwd,3),.12);cam.lookAt(lookV)}
+  else{tgt.lerp(focus?focus.pos:O,focus?.09:.06);dist+=((focus?focus.dist:ovDist)-dist)*.07;
+    const cp=Math.cos(pitch);cam.position.set(tgt.x+Math.sin(yaw)*cp*dist,tgt.y+Math.sin(pitch)*dist,tgt.z+Math.cos(yaw)*cp*dist);cam.lookAt(tgt)}
+  const open=panel.classList.contains('open'),wx=open&&!mobile()?W*.17:0,wy=open&&mobile()?H*.2:0;
+  vo.x+=(wx-vo.x)*.08;vo.y+=(wy-vo.y)*.08;
+  if(Math.abs(vo.x)+Math.abs(vo.y)>.5)cam.setViewOffset(W,H,vo.x,vo.y,W,H);else if(cam.view&&cam.view.enabled)cam.clearViewOffset();
+  beacon.visible=free();if(beacon.visible){beacon.position.copy(ship.position);const s=Math.max(.6,cam.position.distanceTo(ship.position)*.04*(1+.15*Math.sin(now/300)));beacon.scale.set(s,s,1)}
+  R.render(S,cam);
+  bodies.forEach(b=>{const on=(hover===b&&free())||(focus===b&&mode==='focus');b.tag.className='tag'+(on?' on':seen.has(b.id)?' seen':'');
+    proj3.copy(b.pos);proj3.y+=b.off;proj3.project(cam);
+    b.tag.style.visibility=proj3.z>1?'hidden':'visible';
+    b.tag.style.transform='translate('+((proj3.x*.5+.5)*W)+'px,'+((-proj3.y*.5+.5)*H)+'px) translate(-50%,-130%)'});
+}
+requestAnimationFrame(frame);
+API={fly:startFly,home(){if(mode==='focus'){mode='overview';focus=null}}};
+}catch(e){document.body.classList.add('flat');$('#launch').hidden=true;$('#hint').textContent='3D needs WebGL, which is unavailable here. Use the menu to visit each section.';menu.hidden=false}
+/* navigation */
+function fly(id,sub){if(API)API.fly(id,sub);else{seen.add(id);openPanel(id,sub)}$('#hint').style.opacity=0}
+function back(){panel.classList.remove('open');if(API)API.home();if(lastBtn)lastBtn.focus({preventScroll:true});$('#hint').style.opacity=1;if(!done&&seen.size>=7)setTimeout(finish,600)}
+$('#close').addEventListener('click',back);
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(plain.classList.contains('show'))showPlain(false);else if(panel.classList.contains('open'))back()}});
+</script>
+</body>
+</html>
